@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS secure_file_sharing;
+USE secure_file_sharing;
+
+CREATE TABLE IF NOT EXISTS Users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  wallet_address VARCHAR(42) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Files (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  owner_id INT NOT NULL,
+  receiver_id INT NOT NULL,
+  filename VARCHAR(255) NOT NULL,
+  encrypted_filename VARCHAR(255) NOT NULL,
+  filepath VARCHAR(500) NOT NULL,
+  hash VARCHAR(64) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (owner_id) REFERENCES Users(id),
+  FOREIGN KEY (receiver_id) REFERENCES Users(id)
+);
